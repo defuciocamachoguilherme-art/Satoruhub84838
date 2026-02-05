@@ -1,0 +1,449 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Jfdedit3/Mada-ui/refs/heads/main/Madzhubui"))()
+workspace.FallenPartsDestroyHeight = -math.huge
+
+local Window = Library:MakeWindow({
+    Title = "Satoru Hub 3.9 | Brookhaven RP ",
+    SubTitle = "by: Gui",
+    LoadText = "Loading Satoru hub",
+    Flags = "Zzz4trox_Broookhaven"
+})
+Window:AddMinimizeButton({
+    Button = { Image = "rbxassetid://77855434347030", BackgroundTransparency = 0 },
+    Corner = { CornerRadius = UDim.new(35, 1) },
+})
+
+local InfoTab = Window:MakeTab({ Title = "Info", Icon = "rbxassetid://77855434347030" })
+
+
+
+InfoTab:AddSection({ "Script Information" })
+InfoTab:AddParagraph({ "Owner / Developer:", "Mada" })
+InfoTab:AddParagraph({ "My acc", "Gui (Roblox)" })
+InfoTab:AddParagraph({ "Origin:", "French script" })
+InfoTab:AddParagraph({ "Friends :", "gui" })
+local name, version = identifyexecutor()
+InfoTab:AddParagraph({ "Your executor:", tostring(name .. " " .. (version or "")) })
+
+InfoTab:AddSection({ "Re execute" })
+InfoTab:AddButton({
+    Name = "Re exec Satoru hub",
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Mada-hub-reupload-78786"))()
+    end
+})
+
+InfoTab:AddSection({ "Rejoin" })
+InfoTab:AddButton({
+    Name = "Rejoin",
+    Callback = function()
+        local TeleportService = game:GetService("TeleportService")
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, game.Players.LocalPlayer)
+    end
+})
+
+local Tab8 = Window:MakeTab({"Music", "music"}) 
+
+local function tocarMusica(id)
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    
+    -- Rádio (ToolMusicText)
+    local argsRadio = {
+        [1] = "ToolMusicText",
+        [2] = id
+    }
+    ReplicatedStorage:WaitForChild("RE"):WaitForChild("PlayerToolEvent"):FireServer(unpack(argsRadio))
+    
+    -- Casa (PickHouseMusicText)
+    local argsCasa = {
+        [1] = "PickHouseMusicText",
+        [2] = id
+    }
+    ReplicatedStorage:WaitForChild("RE"):WaitForChild("1Player1sHous1e"):FireServer(unpack(argsCasa))
+
+    -- Carro (PickingCarMusicText)
+    local argsCarro = {
+        [1] = "PickingCarMusicText",
+        [2] = id
+    }
+    ReplicatedStorage:WaitForChild("RE"):WaitForChild("1Player1sCa1r"):FireServer(unpack(argsCarro))
+
+    -- Scooter (PickingScooterMusicText)
+    local argsScooter = {
+        [1] = "PickingScooterMusicText",
+        [2] = id
+    }
+    ReplicatedStorage:WaitForChild("RE"):WaitForChild("1NoMoto1rVehicle1s"):FireServer(unpack(argsScooter))
+end
+
+local function isValidMusicId(value)
+    return value and value ~= "" and value ~= "Option 1" and not value:match("novas musica adds") and not value:match("musica brasil") and not value:match("musica do meu interece") and not value:match("musica dls por elas") and not value:match("meme abaixo") and not value:match("estourada")
+end
+
+Tab8:AddTextBox({
+    Name = "ID music",
+    PlaceholderText = "Enter id",
+    Callback = function(value)
+        if value and value ~= "" then
+            tocarMusica(tostring(value))
+        end
+    end
+})
+
+local function createMusicDropdown(title, musicOptions, defaultOption)
+    local musicNames = {}
+    local categoryMap = {}
+    for category, sounds in pairs(musicOptions) do
+        for _, music in ipairs(sounds) do
+            if music.name ~= "" then
+                table.insert(musicNames, music.name)
+                categoryMap[music.name] = {id = music.id, category = category}
+            end
+        end
+    end
+
+    local function playMusic(soundId)
+        tocarMusica(tostring(soundId)) -- Usa a função tocarMusica para tocar em todos os contextos
+    end
+
+    Tab8:AddDropdown({
+        Name = title,
+        Description = "all",
+        Default = defaultOption,
+        Multi = false,
+        Options = musicNames,
+        Callback = function(selectedSound)
+            if selectedSound and categoryMap[selectedSound] then
+                local soundId = categoryMap[selectedSound].id
+                if soundId and soundId ~= "" and soundId ~= "4354908569" then
+                    playMusic(soundId)
+                end
+            end
+        end
+    })
+end
+
+createMusicDropdown("Forró", {
+    ["forro"] = {
+        {name = "forró ja cansou", id = "74812784884330"},
+        {name = "lenbro ate hoje", id = "71531533552899"},
+        {name = "escolha certa", id = "107088620814881"},
+        {name = "forró da rezenha", id = "120973520531216"},
+        {name = "forró dudu", id = "74404168179733"},
+        {name = "forró sao joao", id = "106364874935196"},
+        {name = "forró engraçado paia", id = "76524290482399"},
+        {name = "100% forro vaquejada", id = "92295159623916"},
+        
+        {name = "PASTOR MIRIM E A LÍNGUA DOS ANJOS", id = "71153532555470"},
+        {name = "PARA NÃO ESQUECER QUEM SOMOS", id = "88937498361674"},
+        {name = "Uno zero", id = "112959083808887"},
+        {name = "Iate do neymar", id = "135738534706063"},
+        {name = "Batidao na aldeia", id = "79953696595578"},
+        {name = "", id = ""},
+        {name = "", id = ""}
+    }
+}, "Option 1")
+
+-- Partie 1 (Music 1 à Music 50)
+createMusicDropdown("New codes by Akxii & Mada - Part 1", {
+    ["Madou"] = {
+        {name = "Music 1", id = "96223086135288"},
+        {name = "Music 2", id = "99509934943990"},
+        {name = "Music 3", id = "122564283094043"},
+        {name = "Music 4", id = "125784363463466"},
+        {name = "Music 5", id = "84031748451867"},
+        {name = "Music 6", id = "128771129962214"},
+        {name = "Music 7", id = "136893418307185"},
+        {name = "Music 8", id = "71782154359434"},
+        {name = "Music 9", id = "133757202237498"},
+        {name = "Music 10", id = "116319055329754"},
+        {name = "Music 11", id = "81102632991320"},
+        {name = "Music 12", id = "72451271928975"},
+        {name = "Music 13", id = "107027481244497"},
+        {name = "Music 14", id = "124916012752607"},
+        {name = "Music 15", id = "138109214631038"},
+        {name = "Music 16", id = "138052729291665"},
+        {name = "Music 17", id = "85342086082111"},
+        {name = "Music 18", id = "16190756998"},
+        {name = "Music 19", id = "16190784875"},
+        {name = "Music 20", id = "112723885774179"},
+        {name = "Music 21", id = "102268180683654"},
+        {name = "Music 22", id = "98199198727548"},
+        {name = "Music 23", id = "105721916543931"},
+        {name = "Music 24", id = "111668097052966"},
+        {name = "Music 25", id = "80442198246996"},
+        {name = "Music 26", id = "132311372545619"},
+        {name = "Music 27", id = "124648098849708"},
+        {name = "Music 28", id = "98184705510569"},
+        {name = "Music 29", id = "110175139101701"},
+        {name = "Music 30", id = "117897345275675"},
+        {name = "Music 31", id = "131314026811082"},
+        {name = "Music 32", id = "116616553316934"},
+        {name = "Music 33", id = "111668097052966"},
+        {name = "Music 34", id = "79748889460505"},
+        {name = "Music 35", id = "16831105312"},
+        {name = "Music 36", id = "103409297553965"},
+        {name = "Music 37", id = "104575671082804"},
+        {name = "Music 38", id = "74502909274097"},
+        {name = "Music 39", id = "73263182682604"},
+        {name = "Music 40", id = "79524568159484"},
+        {name = "Music 41", id = "120785124326826"},
+        {name = "Music 42", id = "79748889460505"},
+        {name = "Music 43", id = "106213657249605"},
+        {name = "Music 44", id = "111668097052966"},
+        {name = "Music 45", id = "16190760005"},
+        {name = "Music 46", id = "15689448519"},
+        {name = "Music 47", id = "119124779781239"},
+        {name = "Music 48", id = "98337901681441"},
+        {name = "Music 49", id = "98629346350551"},
+        {name = "Music 50", id = "109444527994966"}
+    }
+}, "Option 1")
+
+-- Partie 2 (Music 51 à Music 76)
+createMusicDropdown("New codes by Akxii & Mada - Part 2", {
+    ["Madou"] = {
+        {name = "Music 51", id = "16831105312"},
+        {name = "Music 52", id = "114608169341947"},
+        {name = "Music 53", id = "123700514069374"},
+        {name = "Music 54", id = "9124780123"},
+        {name = "Music 55", id = "129071695986627"},
+        {name = "Music 56", id = "121703297529684"},
+        {name = "Music 57", id = "74258284867725"},
+        {name = "Music 58", id = "120342836549924"},
+        {name = "Music 59", id = "102308486921520"},
+        {name = "Music 60", id = "82696338249251"},
+        {name = "Music 61", id = "121205882949035"},
+        {name = "Music 62", id = "16190756998"},
+        {name = "Music 63", id = "16190784875"},
+        {name = "Music 64", id = "133798757706866"},
+        {name = "Music 65", id = "104640549125486"},
+        {name = "Music 66", id = "129564709610140"},
+        {name = "Music 67", id = "126976518689921"},
+        {name = "Music 68", id = "88900228893875"},
+        {name = "Music 69", id = "96820165642825"},
+        {name = "Music 70", id = "91557236521456"},
+        {name = "Music 71", id = "74414995120556"},
+        {name = "Music 72", id = "71720989209657"},
+        {name = "Music 73", id = "138169420138339"},
+        {name = "Music 74", id = "98574019808252"},
+        {name = "Music 75", id = "97382282509122"},
+        {name = "Music 76", id = "122039713538884"},
+        {name = "Music 77", id = "106597384364322"},
+        {name = "Music 78", id = "70659872531675"},
+        {name = "Music 79", id = "106597384364322"},
+        {name = "Music 80", id = "111326382350073"},
+        {name = "Music 81", id = "114503635653276"},
+        {name = "Music 82", id = "131882760439224"},
+        {name = "Music 83", id = "113826055107347"},
+        {name = "Music 84", id = "107863737682492"},
+        {name = "Music 85", id = "77352620256813"},
+        {name = "Music 86", id = "134528253560507"},
+        {name = "Music 87", id = "138585296224181"},
+        {name = "Music 88", id = "130919882345588"},
+        {name = "Music 89", id = "133264829827738"},
+        {name = "Music 90", id = "101055451438045"},
+        {name = "Music 91", id = "118064225618413"},
+        {name = "Music 92", id = "79409780351863"},
+        {name = "Music 93", id = "103977442459169"},
+        {name = "Music 94", id = "113778917971610"},
+        {name = "Music 95", id = "108285784339385"},
+        {name = "Music 96", id = "99509934943990"},
+        {name = "Music 97", id = "97362888083758"},
+        {name = "Music 98", id = "113030945043029"},
+        {name = "Music 99", id = "87815326856085"},
+        {name = "Thank akxii for 100", id = "136671968495863"}
+    }
+}, "Option 1")
+
+-- Partie 3 (Music 100 à Music 150)
+createMusicDropdown("New codes by Akxii & Mada - Part 3", {
+    ["Madou"] = {
+        {name = "Music 100", id = "94836973037894"},
+        {name = "Music 101", id = "126541836935153"},
+        {name = "Music 102", id = "73634877064773"},
+        {name = "Music 103", id = "131415306381990"},
+        {name = "Music 104", id = "135005570239371"},
+        {name = "Music 105", id = "125689594955742"},
+        {name = "Music 106", id = "130152679346604"},
+        {name = "Music 107", id = "125915770933078"},
+        {name = "Music 108", id = "81395757137183"},
+        {name = "Music 109", id = "103245151249764"},
+        {name = "Music 110", id = "88232201387507"},
+        {name = "Music 111", id = "126541836935153"},
+        {name = "Music 112", id = "140612000097741"},
+        {name = "Music 113", id = "103861332608834"},
+        {name = "Music 114", id = "98627387177279"},
+        {name = "Music 115", id = "101682914622479"},
+        {name = "Music 116", id = "110688889156089"},
+        {name = "Music 117", id = "124198323349260"},
+        {name = "Music 118", id = "98093367462579"},
+        {name = "Music 119", id = "136671968495863"},
+        {name = "Music 120", id = "107279913203261"},
+        {name = "Music 121", id = "85631500382769"},
+        {name = "Music 122", id = "122282993644176"},
+        {name = "Music 123", id = "118497308980437"},
+        {name = "Music 124", id = "93530869458875"},
+        {name = "Music 125", id = "94836973037894"},
+        {name = "Music 126", id = "131667285819847"},
+        {name = "Music 127", id = "103862468727311"},
+        {name = "Music 128", id = "98343825798492"},
+        {name = "Music 129", id = "122282993644176"},
+        {name = "Music 130", id = "93530869458875"},
+        {name = "Music 131", id = "73180347730720"},
+        {name = "Music 132", id = "138895541735050"},
+        {name = "Music 133", id = "126105992905914"},
+        {name = "Music 134", id = ""},
+        {name = "Music 135", id = ""},
+        {name = "Music 136", id = ""},
+        {name = "Music 137", id = ""},
+        {name = "Music 138", id = ""},
+        {name = "Music 139", id = ""},
+        {name = "Music 140", id = ""},
+        {name = "Music 141", id = ""},
+        {name = "Music 142", id = ""},
+        {name = "Music 143", id = ""},
+        {name = "Music 144", id = ""},
+        {name = "Music 145", id = ""},
+        {name = "Music 146", id = ""},
+        {name = "Music 147", id = ""},
+        {name = "Music 148", id = ""},
+        {name = "Music 149", id = ""},
+        {name = "Music 150", id = ""}
+    }
+}, "Option 1")
+
+createMusicDropdown("Random Memes", {
+    ["forro"] = {
+        {name = "ANXIETY (Amapiano Re-fix)", id = "101483901475189"}, 
+        {name = "Meu corpo, minhas regras", id = "127587901595282"},
+        {name = "$$$$gg$$$$gg", id = "137471775091253"},
+        {name = "Megalovania but its only the melodies", id = "104500091160463"},
+        {name = "androphono strikes back", id = "78312089943968"},
+        {name = "Bamm Bamm", id = "128730685516895"},
+        {name = "chupa cabra", id = "132890273173295"},
+        {name = "longe de mais", id = "124478512057763"},
+        {name = "Garoto de Copacabana", id = "135648634110254"},
+        {name = "CELL!", id = "117634275895085"},
+        {name = "Boa vibe em Ubatuba", id = "139059061493558"},
+        {name = "SLIP AWAY", id = "126152928520174"},
+        {name = "Alone in Motion", id = "122379348696948"},
+        {name = "Fade Away", id = "81002139735874"},
+        {name = "Wounds & Wishes", id = "109347979566607"},
+        {name = "Ascensão do Monarca", id = "101864243033211"},
+        {name = "carro do ovo", id = "3148329638"},
+        {name = "ingles bus (fling ou kill bus)", id = "123268013026823"},
+        {name = "MIKU MIKU HATSUNE", id = "112783541496955"},
+        {name = "Five Nights at Freddy's", id = "110733765539890"},
+        {name = "Rat Dance", id = "133496635668044"},
+        {name = "Escalando a Seleção Brasileira para a Copa", id = "116546457407236"},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""}
+    }
+}, "Option 1")
+
+-- Dropdown "Funk"
+createMusicDropdown("Funk", {
+    ["Funk"] = {
+        {name = "sua mulher funk", id = "90844637105538"},
+        {name = "fuga na viatura", id = "131891110268352"},
+        {name = "funkphonk fumando verde", id = "112143944982807"},
+        {name = "cauma xmara", id = "95664293972405"},
+        {name = "que que sharke", id = "129546408528391"},
+        {name = "Il Cacto Hipopotamo FUNK", id = "104491656009142"},
+        {name = "Espressora Signora FUNK", id = "123394392737234"},
+        {name = "trippi troop funk", id = "73049389767013"},
+        {name = "bombini funkphonk", id = "88814770244609"},
+        {name = "pre treino", id = "136869502216760"},
+        {name = "CVRL", id = "124244582950595"},
+        {name = "batida Brega Violino (Beat Brega Funk)", id = "99399643204701"},
+        {name = "Dança do Canguru (Pke Gaz1nh)", id = "86876136192157"},
+        {name = "espere 30segundos!! Ondas sonoras", id = "127757321382838"},
+        {name = "MONTAGEM ARABIANA (Pke Gaz1nh)", id = "78076624091098"},
+        {name = "Manda o papo (NGI)", id = "132642647937688"},
+        {name = "Viver bem", id = "82805460494325"},
+        {name = "Faixa estronda", id = "121187736532042"},
+        {name = "Ritmo Pixelado", id = "93928823862203"},
+        {name = "Viagem Sonora", id = "79349174602261"},
+        {name = "Melodia Virtual", id = "139147474886402"},
+        {name = "Melodia Serena", id = "97011217688307"},
+        {name = "SENTA", id = "124085422276732"},
+        {name = "TUNG TUNG TUNG TUNG SAHUR PHONK BRASILEIRO", id = "120353876640055"},
+        {name = "crazy-lol", id = "106958630419629"},
+        {name = "V7", id = "80348640826643"},
+        {name = "UIUAH", id = "82894376737849"},
+        {name = "meta ritmo", id = "110091098283354"},
+        {name = "CAPPUCCINO ASSASSINO (SPEDUP)", id = "132733033157915"},
+        {name = "haha (NGI)", id = "122114766584918"},
+        {name = "DO PO", id = "114207745067816"},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""},
+        {name = "", id = ""}
+    }
+}, "Option 1")
+
+-- Dropdown "Phonk"
+createMusicDropdown("Phonk", {
+    ["phonk"] = {
+        {name = "wyles", id = "85385155970460"},
+        {name = "phonk kawai", id = "91502410121438"},
+        {name = "querendo da a bucet@", id = "72720721570850"},
+        {name = "vem no pocpoc", id = "102333419023382"},
+        {name = "tatiu wim", id = "122871512353520"},
+        {name = "novinha sapeca", id = "111668097052966"},
+        {name = "novinha representa", id = "93786060174790"},
+        {name = "phonk1", id = "77501611905348"},
+        {name = "phonk2", id = "126887144190812"},
+        {name = "phonk osadia", id = "88033569921555"},
+        {name = "phonk sarra", id = "132436320685732"},
+        {name = "relaionamento sem crush", id = "105832154444494"},
+        {name = "phonk3", id = "90323407842935"},
+        {name = "novinha dançapanpa", id = "132245626038510"},
+        {name = "phonk sexoagreçivo", id = "111995323199676"},
+        {name = "phonk4", id = "115016589376700"},
+        {name = "phonk5", id = "118740708757685"},
+        {name = "phonk6", id = "139435437308948"},
+        {name = "phonk chapaquente", id = "109189438638906"},
+        {name = "phonk rajada", id = "105126065014034"},
+        {name = "rede globo", id = "138487820505005"},
+        {name = "phonk indiano", id = "87968531262747"},
+        {name = "vapo do vapo", id = "106317184644394"},
+        {name = "tutatatutata", id = "112068892721408"},
+        {name = "phonk slower", id = "122852029094656"},
+        {name = "phonk9", id = "91760524161503"},
+        {name = "phonk10", id = "73140398421340"},
+        {name = "phonk11", id = "137962454483542"},
+        {name = "phonk12", id = "84733736048142"},
+        {name = "phonk13", id = "106322173003761"},
+        {name = "phonk14", id = "94604796823780"},
+        {name = "phonk15", id = "118063577904953"},
+        {name = "phonk16", id = "115567432786512"},
+        {name = "phonk toq", id = "71304501822029"},
+        {name = "phonk hey", id = "132218979961283"},
+        {name = "phonk17", id = "102708912256857"},
+        {name = "phonk18", id = "140642559093189"},
+        {name = "phonk neve", id = "13530439660"},
+        {name = "phonk19", id = "87863924786534"},
+        {name = "phonk20", id = "133135085604736"},
+        {name = "phonk lento", id = "97258811783169"},
+        {name = "phonk21", id = "92308400487695"},
+        {name = "tipo wym", id = "88064647826500"},
+        {name = "estouradassa1", id = "92175624643620"},
+        {name = "estouradassa2", id = "108099943758978"},
+        {name = "Naaaaa", id = "109784877184952"},
+        {name = "trem", id = "114608169341947"},
+        {name = "eoropa", id = "111346133543699"},
+        {name = "atimosphekika", id = "77857496821844"},
+        {name = "phonk ALL THE TIME", id = "123809083385992"},
+        {nam
